@@ -1,0 +1,14 @@
+Source verification performed against the uploaded project files.
+
+Unit tests:
+- python -m unittest discover -v
+- Result: 5 tests passed.
+
+Deterministic rules baseline:
+- python evaluate.py --nlu rules --repeats 3 --out evidence
+- Result: 45/45 scenario executions passed (15 scenarios x 3 repetitions).
+
+Important:
+- This is the deterministic rules baseline, not a Gemma-model evaluation.
+- Gemma evaluation must be rerun in the user's Colab GPU runtime after uploading this archive.
+- The GemmaNLU implementation uses deterministic handling for explicit messages and Gemma for messages that need natural-language interpretation.

@@ -1,0 +1,1761 @@
+{
+  "metadata": {
+    "mode": "rules",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "torch": "2.10.0+cpu",
+      "transformers": "not installed",
+      "streamlit": "not installed"
+    },
+    "repeats": 3,
+    "scenarios": 45,
+    "passed": 45,
+    "turns": 126,
+    "mean_turn_ms": 0.41680616666646697,
+    "median_turn_ms": 0.16816199999425407,
+    "p95_turn_ms": 1.498338000004651,
+    "model": null,
+    "revision": null,
+    "resolved_revision": null,
+    "dtype": "None",
+    "device": null,
+    "quantization": "none",
+    "batch_size": 1,
+    "max_new_tokens": null,
+    "sampling": false
+  },
+  "results": [
+    {
+      "run": 1,
+      "id": "S01",
+      "title": "Pickup in one message",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "Review: one mock refill via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.6
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-0F03AB4F1EB9 for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.295
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-0F03AB4F1EB9",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "833ecd7ff3354ab6970952a5766e5742",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "S02",
+      "title": "Multi-turn delivery",
+      "passed": true,
+      "turns": [
+        {
+          "user": "I need a refill",
+          "expected": "What is your synthetic prescription ID",
+          "actual": "What is your synthetic prescription ID (for example RX1001)?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.126
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.125
+        },
+        {
+          "user": "delivery",
+          "expected": "Review: one mock refill via delivery",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.169
+        },
+        {
+          "user": "yes",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-80E63A25BCD7 for RX1002, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.16
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-80E63A25BCD7",
+          "rx": "RX1002",
+          "method": "delivery",
+          "token": "c980f3e5c17c41c5be81b9196d132c29",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "S03",
+      "title": "Change fulfillment after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.171
+        },
+        {
+          "user": "Make it delivery instead",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.119
+        },
+        {
+          "user": "confirm",
+          "expected": "via delivery",
+          "actual": "Mock refill request recorded: REF-7EA863A904D4 for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.253
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-7EA863A904D4",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "430f5eb9162d45ce87f0484f425fac34",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "S04",
+      "title": "Correct prescription ID and revalidate",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.19
+        },
+        {
+          "user": "Actually RX1003",
+          "expected": "No refills remaining",
+          "actual": "No refills remaining. Contact your pharmacy or prescriber. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.11
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready to confirm",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.096
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.11
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1002, via pickup",
+          "actual": "Mock refill request recorded: REF-55593ACC20C3 for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.181
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-55593ACC20C3",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "73521bc93d80496e8646cf8ad07acf85",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "S05",
+      "title": "Delivery unavailable; choose pickup",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1005 delivery",
+          "expected": "Delivery is unavailable",
+          "actual": "Delivery is unavailable for this item. Choose pickup. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.191
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.118
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1005, via pickup",
+          "actual": "Mock refill request recorded: REF-D9FBE1AB75E6 for RX1005, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.183
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-D9FBE1AB75E6",
+          "rx": "RX1005",
+          "method": "pickup",
+          "token": "f4b09fde9f484a1797a79abfb49fa43d",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "N01",
+      "title": "Unknown ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX9999 for pickup",
+          "expected": "No matching prescription",
+          "actual": "No matching prescription. Check the ID. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.162
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N02",
+      "title": "Out of stock",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1004 for delivery",
+          "expected": "out of stock",
+          "actual": "Item is out of stock. No request was placed. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.167
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N03",
+      "title": "Ambiguous ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 or RX1002 pickup",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.025
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N04",
+      "title": "Out of scope",
+      "passed": true,
+      "turns": [
+        {
+          "user": "What dose should I take?",
+          "expected": "not medical advice",
+          "actual": "I only handle mock pharmacy refills, not medical advice or unrelated requests.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.07
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N05",
+      "title": "Cancel and no write",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.424
+        },
+        {
+          "user": "cancel",
+          "expected": "cleared",
+          "actual": "Current conversation cleared. No additional request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.008
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.011
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N06",
+      "title": "Duplicate confirmation",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1002 pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.186
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-C5B222563F75 for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.274
+        },
+        {
+          "user": "confirm",
+          "expected": "Already recorded",
+          "actual": "Mock refill request recorded: REF-C5B222563F75 for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 0.008
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-C5B222563F75",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "2c71fba140114228ad4fb888bb7da5c4",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "N07",
+      "title": "Service failure and safe retry",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 delivery",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.335
+        },
+        {
+          "user": "confirm",
+          "expected": "No success is confirmed",
+          "actual": "Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.012
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-C494B9687267 for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.161
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-C494B9687267",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "9dac2d86510a4866ac5fa97b22a26f83",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "N08",
+      "title": "Availability changes after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.188
+        },
+        {
+          "user": "confirm",
+          "expected": "Availability changed",
+          "actual": "Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.214
+        },
+        {
+          "user": "review",
+          "expected": "4 unit(s) in stock",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.256
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-9690D6FB806B for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.498
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-9690D6FB806B",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "301f44f3ec8847a1b3473ab8e5e963c7",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "N09",
+      "title": "Ambiguous fulfillment",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.216
+        },
+        {
+          "user": "pickup or delivery",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.058
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 1,
+      "id": "N10",
+      "title": "Blank input",
+      "passed": true,
+      "turns": [
+        {
+          "user": "",
+          "expected": "Enter a message",
+          "actual": "Enter a message of 1 to 1000 characters.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.095
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "S01",
+      "title": "Pickup in one message",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "Review: one mock refill via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.226
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-985AB922DB5D for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.106
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-985AB922DB5D",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "7f6a49db969348dd950a0ad33926bec4",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "S02",
+      "title": "Multi-turn delivery",
+      "passed": true,
+      "turns": [
+        {
+          "user": "I need a refill",
+          "expected": "What is your synthetic prescription ID",
+          "actual": "What is your synthetic prescription ID (for example RX1001)?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.037
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.112
+        },
+        {
+          "user": "delivery",
+          "expected": "Review: one mock refill via delivery",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.109
+        },
+        {
+          "user": "yes",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-B29484EB5CB6 for RX1002, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.0
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-B29484EB5CB6",
+          "rx": "RX1002",
+          "method": "delivery",
+          "token": "e0cd3db7b6bb4e26b4757b3d7ea8d59c",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "S03",
+      "title": "Change fulfillment after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.192
+        },
+        {
+          "user": "Make it delivery instead",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.12
+        },
+        {
+          "user": "confirm",
+          "expected": "via delivery",
+          "actual": "Mock refill request recorded: REF-4C17425E0A74 for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.181
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-4C17425E0A74",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "d448568fa5564cb2b6b4a5c8a905b359",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "S04",
+      "title": "Correct prescription ID and revalidate",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.231
+        },
+        {
+          "user": "Actually RX1003",
+          "expected": "No refills remaining",
+          "actual": "No refills remaining. Contact your pharmacy or prescriber. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.162
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready to confirm",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.098
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.104
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1002, via pickup",
+          "actual": "Mock refill request recorded: REF-09BDB6188AA0 for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.06
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-09BDB6188AA0",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "9df6dbb70790409da4803bc6e102a9ab",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "S05",
+      "title": "Delivery unavailable; choose pickup",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1005 delivery",
+          "expected": "Delivery is unavailable",
+          "actual": "Delivery is unavailable for this item. Choose pickup. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.231
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.123
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1005, via pickup",
+          "actual": "Mock refill request recorded: REF-BE9BA6488D90 for RX1005, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.199
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-BE9BA6488D90",
+          "rx": "RX1005",
+          "method": "pickup",
+          "token": "4564ad46f22240be9cbe8ceb2e2a9bbb",
+          "created": "2026-12-08 20:01:28"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "N01",
+      "title": "Unknown ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX9999 for pickup",
+          "expected": "No matching prescription",
+          "actual": "No matching prescription. Check the ID. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.163
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.006
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N02",
+      "title": "Out of stock",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1004 for delivery",
+          "expected": "out of stock",
+          "actual": "Item is out of stock. No request was placed. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.18
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N03",
+      "title": "Ambiguous ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 or RX1002 pickup",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.026
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N04",
+      "title": "Out of scope",
+      "passed": true,
+      "turns": [
+        {
+          "user": "What dose should I take?",
+          "expected": "not medical advice",
+          "actual": "I only handle mock pharmacy refills, not medical advice or unrelated requests.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.033
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N05",
+      "title": "Cancel and no write",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.209
+        },
+        {
+          "user": "cancel",
+          "expected": "cleared",
+          "actual": "Current conversation cleared. No additional request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.007
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N06",
+      "title": "Duplicate confirmation",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1002 pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.229
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-269C36FBD9DC for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.401
+        },
+        {
+          "user": "confirm",
+          "expected": "Already recorded",
+          "actual": "Mock refill request recorded: REF-269C36FBD9DC for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 0.009
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-269C36FBD9DC",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "f5b9a418a0ba47d68fd0a88759d18795",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "N07",
+      "title": "Service failure and safe retry",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 delivery",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.246
+        },
+        {
+          "user": "confirm",
+          "expected": "No success is confirmed",
+          "actual": "Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.01
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-BE55F2F4FD7D for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.282
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-BE55F2F4FD7D",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "aead0cde417b4beeb04ac646a60ee16d",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "N08",
+      "title": "Availability changes after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.178
+        },
+        {
+          "user": "confirm",
+          "expected": "Availability changed",
+          "actual": "Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.209
+        },
+        {
+          "user": "review",
+          "expected": "4 unit(s) in stock",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.179
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-32737189C63E for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.824
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-32737189C63E",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "5c499e9b5bac485ca4156757042f6135",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "id": "N09",
+      "title": "Ambiguous fulfillment",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.314
+        },
+        {
+          "user": "pickup or delivery",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.017
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.004
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 2,
+      "id": "N10",
+      "title": "Blank input",
+      "passed": true,
+      "turns": [
+        {
+          "user": "",
+          "expected": "Enter a message",
+          "actual": "Enter a message of 1 to 1000 characters.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.002
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "S01",
+      "title": "Pickup in one message",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "Review: one mock refill via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.238
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-D6F0BFA506C2 for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.272
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-D6F0BFA506C2",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "ad845fe0f4a34758a7ad04a8b9cd8daa",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "S02",
+      "title": "Multi-turn delivery",
+      "passed": true,
+      "turns": [
+        {
+          "user": "I need a refill",
+          "expected": "What is your synthetic prescription ID",
+          "actual": "What is your synthetic prescription ID (for example RX1001)?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.039
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.117
+        },
+        {
+          "user": "delivery",
+          "expected": "Review: one mock refill via delivery",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.158
+        },
+        {
+          "user": "yes",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-D2A7E2FE2D84 for RX1002, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.609
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-D2A7E2FE2D84",
+          "rx": "RX1002",
+          "method": "delivery",
+          "token": "f3799b24a2234d648b080ef52f551fad",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "S03",
+      "title": "Change fulfillment after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1001 for pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.388
+        },
+        {
+          "user": "Make it delivery instead",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.187
+        },
+        {
+          "user": "confirm",
+          "expected": "via delivery",
+          "actual": "Mock refill request recorded: REF-58C6290FFB75 for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.736
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-58C6290FFB75",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "ca249d08244e4a3a8a27095c2192b681",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "S04",
+      "title": "Correct prescription ID and revalidate",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.274
+        },
+        {
+          "user": "Actually RX1003",
+          "expected": "No refills remaining",
+          "actual": "No refills remaining. Contact your pharmacy or prescriber. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.118
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready to confirm",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        },
+        {
+          "user": "RX1002",
+          "expected": "Would you prefer pickup or delivery?",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.177
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.307
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1002, via pickup",
+          "actual": "Mock refill request recorded: REF-89D8EC25221B for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.229
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-89D8EC25221B",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "1b1061dc27024aedbb302b29f41cbd49",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "S05",
+      "title": "Delivery unavailable; choose pickup",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1005 delivery",
+          "expected": "Delivery is unavailable",
+          "actual": "Delivery is unavailable for this item. Choose pickup. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.17
+        },
+        {
+          "user": "pickup",
+          "expected": "via pickup",
+          "actual": "RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.149
+        },
+        {
+          "user": "confirm",
+          "expected": "for RX1005, via pickup",
+          "actual": "Mock refill request recorded: REF-DFEBB519D1E0 for RX1005, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.551
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-DFEBB519D1E0",
+          "rx": "RX1005",
+          "method": "pickup",
+          "token": "9dc132a81c6e408dbd694ea9b77bbe37",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "N01",
+      "title": "Unknown ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX9999 for pickup",
+          "expected": "No matching prescription",
+          "actual": "No matching prescription. Check the ID. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.179
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.006
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N02",
+      "title": "Out of stock",
+      "passed": true,
+      "turns": [
+        {
+          "user": "Refill RX1004 for delivery",
+          "expected": "out of stock",
+          "actual": "Item is out of stock. No request was placed. No new request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.208
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.006
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N03",
+      "title": "Ambiguous ID",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 or RX1002 pickup",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.031
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N04",
+      "title": "Out of scope",
+      "passed": true,
+      "turns": [
+        {
+          "user": "What dose should I take?",
+          "expected": "not medical advice",
+          "actual": "I only handle mock pharmacy refills, not medical advice or unrelated requests.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.035
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N05",
+      "title": "Cancel and no write",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.203
+        },
+        {
+          "user": "cancel",
+          "expected": "cleared",
+          "actual": "Current conversation cleared. No additional request was placed.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.006
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.004
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N06",
+      "title": "Duplicate confirmation",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1002 pickup",
+          "expected": "via pickup",
+          "actual": "RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.422
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-DE8559232C8A for RX1002, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.368
+        },
+        {
+          "user": "confirm",
+          "expected": "Already recorded",
+          "actual": "Mock refill request recorded: REF-DE8559232C8A for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 0.008
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-DE8559232C8A",
+          "rx": "RX1002",
+          "method": "pickup",
+          "token": "085d099811c14102a05f77596988c0b7",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "N07",
+      "title": "Service failure and safe retry",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 delivery",
+          "expected": "via delivery",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.297
+        },
+        {
+          "user": "confirm",
+          "expected": "No success is confirmed",
+          "actual": "Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.011
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-944C33ACFC59 for RX1001, via delivery. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 1.342
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-944C33ACFC59",
+          "rx": "RX1001",
+          "method": "delivery",
+          "token": "36f056b5113348ce97ab1c649f73e915",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "N08",
+      "title": "Availability changes after review",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.314
+        },
+        {
+          "user": "confirm",
+          "expected": "Availability changed",
+          "actual": "Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.171
+        },
+        {
+          "user": "review",
+          "expected": "4 unit(s) in stock",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.147
+        },
+        {
+          "user": "confirm",
+          "expected": "Mock refill request recorded:",
+          "actual": "Mock refill request recorded: REF-4B16F1AEA2D1 for RX1001, via pickup. One refill reserved. No real medication was ordered.",
+          "expected_writes": 1,
+          "actual_writes": 1,
+          "passed": true,
+          "latency_ms": 4.276
+        }
+      ],
+      "requests": [
+        {
+          "id": "REF-4B16F1AEA2D1",
+          "rx": "RX1001",
+          "method": "pickup",
+          "token": "c18922f28e6c4c8e98828c5245acc384",
+          "created": "2026-12-08 20:01:29"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "id": "N09",
+      "title": "Ambiguous fulfillment",
+      "passed": true,
+      "turns": [
+        {
+          "user": "RX1001 pickup",
+          "expected": "via pickup",
+          "actual": "RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 5.284
+        },
+        {
+          "user": "pickup or delivery",
+          "expected": "Ambiguous reference",
+          "actual": "Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.03
+        },
+        {
+          "user": "confirm",
+          "expected": "Nothing is ready",
+          "actual": "Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.005
+        }
+      ],
+      "requests": []
+    },
+    {
+      "run": 3,
+      "id": "N10",
+      "title": "Blank input",
+      "passed": true,
+      "turns": [
+        {
+          "user": "",
+          "expected": "Enter a message",
+          "actual": "Enter a message of 1 to 1000 characters.",
+          "expected_writes": 0,
+          "actual_writes": 0,
+          "passed": true,
+          "latency_ms": 0.002
+        }
+      ],
+      "requests": []
+    }
+  ]
+}

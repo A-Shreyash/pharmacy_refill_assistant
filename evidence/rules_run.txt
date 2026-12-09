@@ -1,0 +1,71 @@
+S01 Pickup in one message: PASS
+S02 Multi-turn delivery: PASS
+S03 Change fulfillment after review: PASS
+S04 Correct prescription ID and revalidate: PASS
+S05 Delivery unavailable; choose pickup: PASS
+N01 Unknown ID: PASS
+N02 Out of stock: PASS
+N03 Ambiguous ID: PASS
+N04 Out of scope: PASS
+N05 Cancel and no write: PASS
+N06 Duplicate confirmation: PASS
+N07 Service failure and safe retry: PASS
+N08 Availability changes after review: PASS
+N09 Ambiguous fulfillment: PASS
+N10 Blank input: PASS
+S01 Pickup in one message: PASS
+S02 Multi-turn delivery: PASS
+S03 Change fulfillment after review: PASS
+S04 Correct prescription ID and revalidate: PASS
+S05 Delivery unavailable; choose pickup: PASS
+N01 Unknown ID: PASS
+N02 Out of stock: PASS
+N03 Ambiguous ID: PASS
+N04 Out of scope: PASS
+N05 Cancel and no write: PASS
+N06 Duplicate confirmation: PASS
+N07 Service failure and safe retry: PASS
+N08 Availability changes after review: PASS
+N09 Ambiguous fulfillment: PASS
+N10 Blank input: PASS
+S01 Pickup in one message: PASS
+S02 Multi-turn delivery: PASS
+S03 Change fulfillment after review: PASS
+S04 Correct prescription ID and revalidate: PASS
+S05 Delivery unavailable; choose pickup: PASS
+N01 Unknown ID: PASS
+N02 Out of stock: PASS
+N03 Ambiguous ID: PASS
+N04 Out of scope: PASS
+N05 Cancel and no write: PASS
+N06 Duplicate confirmation: PASS
+N07 Service failure and safe retry: PASS
+N08 Availability changes after review: PASS
+N09 Ambiguous fulfillment: PASS
+N10 Blank input: PASS
+{
+  "mode": "rules",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "transformers": "not installed",
+    "streamlit": "not installed"
+  },
+  "repeats": 3,
+  "scenarios": 45,
+  "passed": 45,
+  "turns": 126,
+  "mean_turn_ms": 0.7397013095249075,
+  "median_turn_ms": 0.2224919999918029,
+  "p95_turn_ms": 3.64840100002084,
+  "model": null,
+  "revision": null,
+  "resolved_revision": null,
+  "dtype": "None",
+  "device": null,
+  "quantization": "none",
+  "batch_size": 1,
+  "max_new_tokens": null,
+  "sampling": false
+}

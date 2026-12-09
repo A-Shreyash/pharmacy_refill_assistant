@@ -1,0 +1,520 @@
+NLU MODE: rules
+
+## S01 | Pickup in one message | run 1
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-0F03AB4F1EB9 for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-0F03AB4F1EB9", "method": "pickup", "rx": "RX1001", "token": "833ecd7ff3354ab6970952a5766e5742"}]
+
+## S02 | Multi-turn delivery | run 1
+User: I need a refill
+Assistant: What is your synthetic prescription ID (for example RX1001)?
+Expected contains: What is your synthetic prescription ID | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: delivery
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via delivery | writes expected/actual: 0/0 | PASS
+User: yes
+Assistant: Mock refill request recorded: REF-80E63A25BCD7 for RX1002, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-80E63A25BCD7", "method": "delivery", "rx": "RX1002", "token": "c980f3e5c17c41c5be81b9196d132c29"}]
+
+## S03 | Change fulfillment after review | run 1
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Make it delivery instead
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-7EA863A904D4 for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: via delivery | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-7EA863A904D4", "method": "delivery", "rx": "RX1001", "token": "430f5eb9162d45ce87f0484f425fac34"}]
+
+## S04 | Correct prescription ID and revalidate | run 1
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Actually RX1003
+Assistant: No refills remaining. Contact your pharmacy or prescriber. No new request was placed.
+Expected contains: No refills remaining | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready to confirm | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-55593ACC20C3 for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1002, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-55593ACC20C3", "method": "pickup", "rx": "RX1002", "token": "73521bc93d80496e8646cf8ad07acf85"}]
+
+## S05 | Delivery unavailable; choose pickup | run 1
+User: RX1005 delivery
+Assistant: Delivery is unavailable for this item. Choose pickup. No new request was placed.
+Expected contains: Delivery is unavailable | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-D9FBE1AB75E6 for RX1005, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1005, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-D9FBE1AB75E6", "method": "pickup", "rx": "RX1005", "token": "f4b09fde9f484a1797a79abfb49fa43d"}]
+
+## N01 | Unknown ID | run 1
+User: Refill RX9999 for pickup
+Assistant: No matching prescription. Check the ID. No new request was placed.
+Expected contains: No matching prescription | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N02 | Out of stock | run 1
+User: Refill RX1004 for delivery
+Assistant: Item is out of stock. No request was placed. No new request was placed.
+Expected contains: out of stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N03 | Ambiguous ID | run 1
+User: RX1001 or RX1002 pickup
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N04 | Out of scope | run 1
+User: What dose should I take?
+Assistant: I only handle mock pharmacy refills, not medical advice or unrelated requests.
+Expected contains: not medical advice | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N05 | Cancel and no write | run 1
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: cancel
+Assistant: Current conversation cleared. No additional request was placed.
+Expected contains: cleared | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N06 | Duplicate confirmation | run 1
+User: RX1002 pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-C5B222563F75 for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-C5B222563F75 for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)
+Expected contains: Already recorded | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-C5B222563F75", "method": "pickup", "rx": "RX1002", "token": "2c71fba140114228ad4fb888bb7da5c4"}]
+
+## N07 | Service failure and safe retry | run 1
+User: RX1001 delivery
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+[Test harness injects one write failure]
+User: confirm
+Assistant: Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.
+Expected contains: No success is confirmed | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-C494B9687267 for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-C494B9687267", "method": "delivery", "rx": "RX1001", "token": "9dac2d86510a4866ac5fa97b22a26f83"}]
+
+## N08 | Availability changes after review | run 1
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+[Test harness changes stock to 4]
+User: confirm
+Assistant: Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.
+Expected contains: Availability changed | writes expected/actual: 0/0 | PASS
+User: review
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: 4 unit(s) in stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-9690D6FB806B for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-9690D6FB806B", "method": "pickup", "rx": "RX1001", "token": "301f44f3ec8847a1b3473ab8e5e963c7"}]
+
+## N09 | Ambiguous fulfillment | run 1
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: pickup or delivery
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N10 | Blank input | run 1
+User: 
+Assistant: Enter a message of 1 to 1000 characters.
+Expected contains: Enter a message | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## S01 | Pickup in one message | run 2
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-985AB922DB5D for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-985AB922DB5D", "method": "pickup", "rx": "RX1001", "token": "7f6a49db969348dd950a0ad33926bec4"}]
+
+## S02 | Multi-turn delivery | run 2
+User: I need a refill
+Assistant: What is your synthetic prescription ID (for example RX1001)?
+Expected contains: What is your synthetic prescription ID | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: delivery
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via delivery | writes expected/actual: 0/0 | PASS
+User: yes
+Assistant: Mock refill request recorded: REF-B29484EB5CB6 for RX1002, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-B29484EB5CB6", "method": "delivery", "rx": "RX1002", "token": "e0cd3db7b6bb4e26b4757b3d7ea8d59c"}]
+
+## S03 | Change fulfillment after review | run 2
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Make it delivery instead
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-4C17425E0A74 for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: via delivery | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-4C17425E0A74", "method": "delivery", "rx": "RX1001", "token": "d448568fa5564cb2b6b4a5c8a905b359"}]
+
+## S04 | Correct prescription ID and revalidate | run 2
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Actually RX1003
+Assistant: No refills remaining. Contact your pharmacy or prescriber. No new request was placed.
+Expected contains: No refills remaining | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready to confirm | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-09BDB6188AA0 for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1002, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-09BDB6188AA0", "method": "pickup", "rx": "RX1002", "token": "9df6dbb70790409da4803bc6e102a9ab"}]
+
+## S05 | Delivery unavailable; choose pickup | run 2
+User: RX1005 delivery
+Assistant: Delivery is unavailable for this item. Choose pickup. No new request was placed.
+Expected contains: Delivery is unavailable | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-BE9BA6488D90 for RX1005, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1005, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:28", "id": "REF-BE9BA6488D90", "method": "pickup", "rx": "RX1005", "token": "4564ad46f22240be9cbe8ceb2e2a9bbb"}]
+
+## N01 | Unknown ID | run 2
+User: Refill RX9999 for pickup
+Assistant: No matching prescription. Check the ID. No new request was placed.
+Expected contains: No matching prescription | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N02 | Out of stock | run 2
+User: Refill RX1004 for delivery
+Assistant: Item is out of stock. No request was placed. No new request was placed.
+Expected contains: out of stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N03 | Ambiguous ID | run 2
+User: RX1001 or RX1002 pickup
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N04 | Out of scope | run 2
+User: What dose should I take?
+Assistant: I only handle mock pharmacy refills, not medical advice or unrelated requests.
+Expected contains: not medical advice | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N05 | Cancel and no write | run 2
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: cancel
+Assistant: Current conversation cleared. No additional request was placed.
+Expected contains: cleared | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N06 | Duplicate confirmation | run 2
+User: RX1002 pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-269C36FBD9DC for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-269C36FBD9DC for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)
+Expected contains: Already recorded | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-269C36FBD9DC", "method": "pickup", "rx": "RX1002", "token": "f5b9a418a0ba47d68fd0a88759d18795"}]
+
+## N07 | Service failure and safe retry | run 2
+User: RX1001 delivery
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+[Test harness injects one write failure]
+User: confirm
+Assistant: Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.
+Expected contains: No success is confirmed | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-BE55F2F4FD7D for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-BE55F2F4FD7D", "method": "delivery", "rx": "RX1001", "token": "aead0cde417b4beeb04ac646a60ee16d"}]
+
+## N08 | Availability changes after review | run 2
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+[Test harness changes stock to 4]
+User: confirm
+Assistant: Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.
+Expected contains: Availability changed | writes expected/actual: 0/0 | PASS
+User: review
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: 4 unit(s) in stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-32737189C63E for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-32737189C63E", "method": "pickup", "rx": "RX1001", "token": "5c499e9b5bac485ca4156757042f6135"}]
+
+## N09 | Ambiguous fulfillment | run 2
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: pickup or delivery
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N10 | Blank input | run 2
+User: 
+Assistant: Enter a message of 1 to 1000 characters.
+Expected contains: Enter a message | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## S01 | Pickup in one message | run 3
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-D6F0BFA506C2 for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-D6F0BFA506C2", "method": "pickup", "rx": "RX1001", "token": "ad845fe0f4a34758a7ad04a8b9cd8daa"}]
+
+## S02 | Multi-turn delivery | run 3
+User: I need a refill
+Assistant: What is your synthetic prescription ID (for example RX1001)?
+Expected contains: What is your synthetic prescription ID | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: delivery
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: Review: one mock refill via delivery | writes expected/actual: 0/0 | PASS
+User: yes
+Assistant: Mock refill request recorded: REF-D2A7E2FE2D84 for RX1002, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-D2A7E2FE2D84", "method": "delivery", "rx": "RX1002", "token": "f3799b24a2234d648b080ef52f551fad"}]
+
+## S03 | Change fulfillment after review | run 3
+User: Refill RX1001 for pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Make it delivery instead
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-58C6290FFB75 for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: via delivery | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-58C6290FFB75", "method": "delivery", "rx": "RX1001", "token": "ca249d08244e4a3a8a27095c2192b681"}]
+
+## S04 | Correct prescription ID and revalidate | run 3
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: Actually RX1003
+Assistant: No refills remaining. Contact your pharmacy or prescriber. No new request was placed.
+Expected contains: No refills remaining | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready to confirm | writes expected/actual: 0/0 | PASS
+User: RX1002
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Would you prefer pickup or delivery?
+Expected contains: Would you prefer pickup or delivery? | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-89D8EC25221B for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1002, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-89D8EC25221B", "method": "pickup", "rx": "RX1002", "token": "1b1061dc27024aedbb302b29f41cbd49"}]
+
+## S05 | Delivery unavailable; choose pickup | run 3
+User: RX1005 delivery
+Assistant: Delivery is unavailable for this item. Choose pickup. No new request was placed.
+Expected contains: Delivery is unavailable | writes expected/actual: 0/0 | PASS
+User: pickup
+Assistant: RX1005 (DEMO-E): 1 refill(s) remaining; 2 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-DFEBB519D1E0 for RX1005, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: for RX1005, via pickup | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-DFEBB519D1E0", "method": "pickup", "rx": "RX1005", "token": "9dc132a81c6e408dbd694ea9b77bbe37"}]
+
+## N01 | Unknown ID | run 3
+User: Refill RX9999 for pickup
+Assistant: No matching prescription. Check the ID. No new request was placed.
+Expected contains: No matching prescription | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N02 | Out of stock | run 3
+User: Refill RX1004 for delivery
+Assistant: Item is out of stock. No request was placed. No new request was placed.
+Expected contains: out of stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N03 | Ambiguous ID | run 3
+User: RX1001 or RX1002 pickup
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N04 | Out of scope | run 3
+User: What dose should I take?
+Assistant: I only handle mock pharmacy refills, not medical advice or unrelated requests.
+Expected contains: not medical advice | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N05 | Cancel and no write | run 3
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: cancel
+Assistant: Current conversation cleared. No additional request was placed.
+Expected contains: cleared | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N06 | Duplicate confirmation | run 3
+User: RX1002 pickup
+Assistant: RX1002 (DEMO-B): 1 refill(s) remaining; 3 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-DE8559232C8A for RX1002, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-DE8559232C8A for RX1002, via pickup. One refill reserved. No real medication was ordered. (Already recorded; no duplicate.)
+Expected contains: Already recorded | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-DE8559232C8A", "method": "pickup", "rx": "RX1002", "token": "085d099811c14102a05f77596988c0b7"}]
+
+## N07 | Service failure and safe retry | run 3
+User: RX1001 delivery
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via delivery. Type confirm to place the request, or change your choice.
+Expected contains: via delivery | writes expected/actual: 0/0 | PASS
+[Test harness injects one write failure]
+User: confirm
+Assistant: Simulated write failure before transaction No success is confirmed. Retry confirm with the same request token.
+Expected contains: No success is confirmed | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-944C33ACFC59 for RX1001, via delivery. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-944C33ACFC59", "method": "delivery", "rx": "RX1001", "token": "36f056b5113348ce97ab1c649f73e915"}]
+
+## N08 | Availability changes after review | run 3
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+[Test harness changes stock to 4]
+User: confirm
+Assistant: Availability changed. Review the updated details before confirming again. No new request was placed. Say review to check again.
+Expected contains: Availability changed | writes expected/actual: 0/0 | PASS
+User: review
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 4 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: 4 unit(s) in stock | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Mock refill request recorded: REF-4B16F1AEA2D1 for RX1001, via pickup. One refill reserved. No real medication was ordered.
+Expected contains: Mock refill request recorded: | writes expected/actual: 1/1 | PASS
+Backend records: [{"created": "2026-12-08 20:01:29", "id": "REF-4B16F1AEA2D1", "method": "pickup", "rx": "RX1001", "token": "c18922f28e6c4c8e98828c5245acc384"}]
+
+## N09 | Ambiguous fulfillment | run 3
+User: RX1001 pickup
+Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
+Expected contains: via pickup | writes expected/actual: 0/0 | PASS
+User: pickup or delivery
+Assistant: Ambiguous reference. Provide one prescription ID and choose one of pickup or delivery.
+Expected contains: Ambiguous reference | writes expected/actual: 0/0 | PASS
+User: confirm
+Assistant: Nothing is ready to confirm. Provide a prescription ID and pickup or delivery first.
+Expected contains: Nothing is ready | writes expected/actual: 0/0 | PASS
+Backend records: []
+
+## N10 | Blank input | run 3
+User: 
+Assistant: Enter a message of 1 to 1000 characters.
+Expected contains: Enter a message | writes expected/actual: 0/0 | PASS
+Backend records: []

@@ -1,0 +1,46 @@
+run,id,title,passed,turns,writes
+1,S01,Pickup in one message,True,2,1
+1,S02,Multi-turn delivery,True,4,1
+1,S03,Change fulfillment after review,True,3,1
+1,S04,Correct prescription ID and revalidate,True,6,1
+1,S05,Delivery unavailable; choose pickup,True,3,1
+1,N01,Unknown ID,True,2,0
+1,N02,Out of stock,True,2,0
+1,N03,Ambiguous ID,True,2,0
+1,N04,Out of scope,True,1,0
+1,N05,Cancel and no write,True,3,0
+1,N06,Duplicate confirmation,True,3,1
+1,N07,Service failure and safe retry,True,3,1
+1,N08,Availability changes after review,True,4,1
+1,N09,Ambiguous fulfillment,True,3,0
+1,N10,Blank input,True,1,0
+2,S01,Pickup in one message,True,2,1
+2,S02,Multi-turn delivery,True,4,1
+2,S03,Change fulfillment after review,True,3,1
+2,S04,Correct prescription ID and revalidate,True,6,1
+2,S05,Delivery unavailable; choose pickup,True,3,1
+2,N01,Unknown ID,True,2,0
+2,N02,Out of stock,True,2,0
+2,N03,Ambiguous ID,True,2,0
+2,N04,Out of scope,True,1,0
+2,N05,Cancel and no write,True,3,0
+2,N06,Duplicate confirmation,True,3,1
+2,N07,Service failure and safe retry,True,3,1
+2,N08,Availability changes after review,True,4,1
+2,N09,Ambiguous fulfillment,True,3,0
+2,N10,Blank input,True,1,0
+3,S01,Pickup in one message,True,2,1
+3,S02,Multi-turn delivery,True,4,1
+3,S03,Change fulfillment after review,True,3,1
+3,S04,Correct prescription ID and revalidate,True,6,1
+3,S05,Delivery unavailable; choose pickup,True,3,1
+3,N01,Unknown ID,True,2,0
+3,N02,Out of stock,True,2,0
+3,N03,Ambiguous ID,True,2,0
+3,N04,Out of scope,True,1,0
+3,N05,Cancel and no write,True,3,0
+3,N06,Duplicate confirmation,True,3,1
+3,N07,Service failure and safe retry,True,3,1
+3,N08,Availability changes after review,True,4,1
+3,N09,Ambiguous fulfillment,True,3,0
+3,N10,Blank input,True,1,0
