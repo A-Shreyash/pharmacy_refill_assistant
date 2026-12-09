@@ -1,4 +1,0 @@
-Group 145 | Pharmacy refill assistant | rules | synthetic records only. Type /quit to exit.
-You: Assistant: RX1001 (DEMO-A): 2 refill(s) remaining; 5 unit(s) in stock. Review: one mock refill via pickup. Type confirm to place the request, or change your choice.
-You: Assistant: Mock refill request recorded: REF-0EAACB3E12A2 for RX1001, via pickup. One refill reserved. No real medication was ordered.
-You: 
