@@ -1,0 +1,10 @@
+test_bad_model_output_never_writes (tests.test_core.CoreTests.test_bad_model_output_never_writes) ... ok
+test_idempotent_backend (tests.test_core.CoreTests.test_idempotent_backend) ... ok
+test_model_schema (tests.test_core.CoreTests.test_model_schema) ... ok
+test_persistence (tests.test_core.CoreTests.test_persistence) ... ok
+test_scenarios (tests.test_core.CoreTests.test_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.142s
+
+OK
