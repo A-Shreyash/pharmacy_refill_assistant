@@ -1,0 +1,7 @@
+[
+  {"id":"RX1001","item":"DEMO-A","refills":2,"stock":5,"delivery":true},
+  {"id":"RX1002","item":"DEMO-B","refills":1,"stock":3,"delivery":true},
+  {"id":"RX1003","item":"DEMO-C","refills":0,"stock":4,"delivery":true},
+  {"id":"RX1004","item":"DEMO-D","refills":2,"stock":0,"delivery":true},
+  {"id":"RX1005","item":"DEMO-E","refills":1,"stock":2,"delivery":false}
+]
