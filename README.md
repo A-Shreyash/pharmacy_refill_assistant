@@ -70,8 +70,7 @@ pharmacy/backend.py    SQLite lookup and atomic request transaction
 ```
 Gemma extracts a structured intent and slots. The Python dialogue manager performs the tool calls; it doesn't allow the model to write or supply inventory/receipt data. Responses are templated from backend records. Exact confirmation is deliberately handled outside the LLM. A correction invalidates the previous review; a changed prescription clears fulfillment. SQLite transactions revalidate inventory and compare the reviewed snapshot; one unit and one refill are reserved together. Unique review token prevents duplicate actions. This is a Phase I mock, not a production pharmacy or patient-facing application.
 
-## 4. Submission / team ownership
-Do not submit unchanged: the assignment requires individual contributions and the ability to explain/defend work. Each member should adapt and validate one module, make their own commits, and record their own demonstration. See `docs/TEAM_AND_SUBMISSION.md`. Fill identity and evidence placeholders in report source and regenerate the PDF (`python -m pip install reportlab==4.4.0; python docs/build_report.py`). Add actual BITS lab environment screenshots and live results (runner automatically incorporates Gemma JSON if present); report builder reads `docs/submission_details.json`. Do not claim a run that failed or never happened.
+
 
 After real member commits, create the repository snapshot:
 ```bash
