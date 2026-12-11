@@ -65,7 +65,6 @@ pharmacy/backend.py    SQLite lookup and atomic request transaction
  tests/test_core.py    unit and integration assertions
  evaluate.py           replay, expected/actual evidence, metrics and metadata
  evidence/             genuine offline logs, JSON, CSV, transcripts
- docs/                 report, evidence checklist, video outline and editable report source
  BITS lab environment_Demo.ipynb  notebook runbook
 ```
 Gemma extracts a structured intent and slots. The Python dialogue manager performs the tool calls; it doesn't allow the model to write or supply inventory/receipt data. Responses are templated from backend records. Exact confirmation is deliberately handled outside the LLM. A correction invalidates the previous review; a changed prescription clears fulfillment. SQLite transactions revalidate inventory and compare the reviewed snapshot; one unit and one refill are reserved together. Unique review token prevents duplicate actions. This is a Phase I mock, not a production pharmacy or patient-facing application.
