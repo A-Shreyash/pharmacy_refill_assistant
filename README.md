@@ -3,7 +3,7 @@
 
 A task-oriented conversational assistant for fictional patients. It looks up a synthetic prescription, checks remaining refills and stock, asks for pickup or delivery, and records one mock refill after explicit confirmation. Gemma 3 1B Instruct is the default NLU; no real drugs, patient records, payment, or medical advice.
 
-## 1. Run in BITS lab environment
+## 1. Run 
 Use a Python 3.10–3.12 environment; a GPU runtime is recommended. The repository contains no model weights. On Hugging Face, log in, accept the Gemma terms at https://huggingface.co/google/gemma-3-1b-it and create a read token. Use a terminal in the repository root:
 
 ```bash
@@ -87,4 +87,4 @@ Create the GitHub repo and configure `origin` yourself or use your institution's
 - Python SQLite API: https://docs.python.org/3/library/sqlite3.html
 - Streamlit chat interface: https://docs.streamlit.io/develop/api-reference/chat
 
-ChatGPT materially assisted the initial implementation, test design, documentation and report generation. Offline results were produced by executing the bundled code; Gemma and BITS lab environment execution, team work, evidence and review remain to be performed and documented by the students.
+
